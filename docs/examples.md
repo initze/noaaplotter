@@ -39,6 +39,22 @@ initial window is a single year.
         style="width:100%; min-height:640px; border:1px solid var(--md-default-fg-color--lightest); border-radius:8px;"
         loading="lazy" title="Kotzebue daily 1992 — interactive"></iframe>
 
+### Reading gaps in the precipitation panel
+
+The interactive plot shades dates whose daily `PRCP` value is missing. The
+centered seven-day line sums the available values in the window, so the line
+can have a value on a shaded day or when some days in its window are missing.
+Check coverage before using that line as a full week's total.
+
+For Seattle–Tacoma Airport (`USW00024233`), the NCEI download had no
+`PRCP` value on April 25, 2024. Its April 22–28 window contained five
+measurements, which sum to 5.3 mm. The station archive marks April 24 as trace
+precipitation, while the NCEI download used for this check omitted that day's
+`PRCP`. A recorded 0 mm can carry a trace flag in the source, but
+`download-data` stores numeric precipitation without its measurement
+attributes. To inspect those distinctions, see the
+[Seattle station CSV and source-row walkthrough](https://spreadsheettoapp.ai/case-studies/noaa-precipitation-coverage#check-the-flags).
+
 ## Winter snowfall — interactive
 
 When the window contains snowfall and `--snow_acc` is set, a
